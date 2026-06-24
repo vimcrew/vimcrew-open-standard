@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vimcrew.dev/standard/specialist/specialist.schema.json",
+  "title": "VimCrew Open Standard — Specialist manifest (v0)",
+  "description": "Portable specialist: role + skills + (optional) connectors + runtime requirements + permissions + memory_scope + data_boundary + I/O. The standard owns packaging only; the verdict vocabulary is the host contract owned by VimCrew (§10), referenced here by version.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "vimcrew.dev/v0" },
+    "kind": { "const": "Specialist" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+        },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "skills"],
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ref"],
+            "properties": { "ref": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ref"],
+            "properties": { "ref": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "phases": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "plan", "replan", "execute", "self_review", "final_review",
+                  "pr_review", "chat", "product_work", "memory_write", "board_sync"
+                ]
+              }
+            },
+            "required_capabilities": { "type": "array", "items": { "type": "string" } },
+            "recommended_runtime": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["adapter"],
+              "properties": { "adapter": { "type": "string", "minLength": 1 } }
+            }
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "allowed": { "type": "array", "items": { "type": "string" } },
+            "denied": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "memory_scope": { "enum": ["team", "user", "run", "none"] },
+        "data_boundary": {
+          "enum": ["local_only", "local_cli_vendor", "external_api", "cloud_allowed"]
+        },
+        "io": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "inputs": { "type": "array", "items": { "type": "string" } },
+            "outputs": { "type": "array", "items": { "type": "string" } },
+            "emits_verdict": { "type": "boolean" }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vimcrew": { "type": "string" },
+            "runtimes": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

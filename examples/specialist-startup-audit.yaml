@@ -1,0 +1,31 @@
+apiVersion: vimcrew.dev/v0
+kind: Specialist
+metadata:
+  id: startup-audit-specialist
+  name: Специалист по аудиту стартапов
+  version: 0.1.0
+  author: 1bclub
+  description: Оценка бизнес-идей по методике IEF (service-backed через Connector).
+  tags: [product, audit, venture]
+spec:
+  role: specialist
+  skills:
+    - ref: ./SKILL.md
+  connectors:
+    - ref: idea-portfolio@^1
+  runtime:
+    phases: [product_work, chat]
+    required_capabilities: [json_output, tool_use, mcp]
+    recommended_runtime: { adapter: claude-code }
+  permissions:
+    allowed: [read_docs, mcp_call]
+    denied: [merge, pr_publish, code_exec]
+  memory_scope: team
+  data_boundary: external_api
+  io:
+    inputs: [idea_text, portfolio_id]
+    outputs: [ief_score, ranking, qa_answer]
+    emits_verdict: true
+  compatibility:
+    vimcrew: ">=M2.1"
+    runtimes: [claude-code, codex, anthropic-compat]

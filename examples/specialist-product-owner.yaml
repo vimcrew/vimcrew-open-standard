@@ -1,0 +1,29 @@
+apiVersion: vimcrew.dev/v0
+kind: Specialist
+metadata:
+  id: product-owner
+  name: Product Owner
+  version: 0.1.0
+  author: vimcrew
+  description: Skill-backed Product Owner for the dev-team crew (reference specialist).
+  tags: [product, planning, reference]
+spec:
+  role: product_owner
+  skills:
+    - ref: ./SKILL.md
+  runtime:
+    phases: [product_work, plan]
+    required_capabilities: [json_output, tool_use]
+    recommended_runtime: { adapter: claude-code }
+  permissions:
+    allowed: [read_docs, board_read, board_write]
+    denied: [merge, pr_publish, code_exec]
+  memory_scope: team
+  data_boundary: local_only
+  io:
+    inputs: [goal_text, backlog_id]
+    outputs: [user_story, acceptance_criteria, priority]
+    emits_verdict: true
+  compatibility:
+    vimcrew: ">=M2.1"
+    runtimes: [claude-code, codex, anthropic-compat]

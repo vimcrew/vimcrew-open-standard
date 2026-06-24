@@ -1,0 +1,19 @@
+apiVersion: vimcrew.dev/v0
+kind: Crew
+metadata:
+  id: dev-team
+  name: Dev Team
+  version: 0.1.0
+  author: vimcrew
+  description: Reference hierarchical crew (Product Owner + Tech Lead + developers).
+  tags: [dev, reference]
+spec:
+  protocol: hierarchical
+  specialists:
+    - { ref: product-owner@^0.1, role: product_owner }
+    - { ref: tech-lead@^0.1,     role: tech_lead }
+    - { ref: backend-developer@^0.1,  role: backend_developer }
+    - { ref: frontend-developer@^0.1, role: frontend_developer }
+  review_chain: { mode: hybrid, quorum: all }
+  bindings: { board: github-projects }
+  compatibility: { vimcrew: ">=M2.1" }

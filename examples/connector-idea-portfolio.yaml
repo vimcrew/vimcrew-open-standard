@@ -1,0 +1,19 @@
+apiVersion: vimcrew.dev/v0
+kind: Connector
+metadata:
+  id: idea-portfolio
+  name: Idea Portfolio Service
+  version: 1.0.0
+  author: 1bclub
+  description: MCP connector to the 1BClub Idea Portfolio service (IEF scoring/ranking).
+  tags: [product, audit, venture, mcp]
+spec:
+  type: mcp
+  mcp:
+    transport: stdio
+    launch: "uvx idea-portfolio-mcp"
+  tools_ref: ./tools.schema.json
+  conventions: vimcrew.dev/common/mcp-conventions@v0
+  verdict_contract: vimcrew.dev/host/verdict@M2.1
+  data_boundary: external_api
+  compatibility: { vimcrew: ">=M2.1" }

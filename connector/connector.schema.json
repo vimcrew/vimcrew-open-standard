@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vimcrew.dev/standard/connector/connector.schema.json",
+  "title": "VimCrew Open Standard — Connector manifest (v0)",
+  "description": "A Connector is a plugin that connects a specialist to an external service/program, usually via MCP: how to launch/connect the adapter, which tools it exposes, which transport conventions it follows. Mapping results/errors to a verdict is referenced by version (host contract, VimCrew §10), not defined here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "vimcrew.dev/v0" },
+    "kind": { "const": "Connector" },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+        },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "conventions", "verdict_contract", "data_boundary"],
+      "properties": {
+        "type": { "enum": ["mcp", "http", "cli"] },
+        "mcp": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["transport", "launch"],
+          "properties": {
+            "transport": { "enum": ["stdio", "http"] },
+            "launch": { "type": "string", "minLength": 1 }
+          }
+        },
+        "tools_ref": { "type": "string" },
+        "conventions": { "type": "string", "minLength": 1 },
+        "verdict_contract": { "type": "string", "minLength": 1 },
+        "data_boundary": {
+          "enum": ["local_only", "local_cli_vendor", "external_api", "cloud_allowed"]
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vimcrew": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
