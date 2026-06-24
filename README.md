@@ -1,23 +1,23 @@
-# VimCrew Open Standard (v0 — skeleton)
+# VimCrew Open Standard (v0)
 
-> **⚠️ TEMPORARY MIRROR.** This directory is a bootstrap mirror of the future
-> public repository **`github.com/vimcrew/vimcrew-open-standard`** (which does
-> not exist yet). It will be **extracted** to that public repo in US-D1a.4.2,
-> scheduled **after step D1c** (once the standard is exercised by real consumers —
-> PO, dev-team Crew, a 1BClub manifest). Do not treat the path `standard/` as stable — code that consumes the
-> standard must target the public repo once it is published.
+> **Canonical public repository.** This is the home of the VimCrew Open Standard
+> (`github.com/vimcrew/vimcrew-open-standard`). It was bootstrapped inside the
+> VimCrew repo and extracted here (with history) in US-D1a.4.2, after the standard
+> was exercised by real consumers (Product Owner Specialist, dev-team Crew, a
+> 1BClub manifest). The VimCrew repo now consumes it as a versioned **git
+> submodule** at path `standard/`.
 
 The **VimCrew Open Standard** is a portable, public contract that lets
 third-party projects and teams author **Specialists**, **Crews** and
 **Connectors** that import into VimCrew (VimCrew teams are branded "crews").
 
-See [`../docs/product/adr/ADR-0008-specialist-team-authoring-standard.md`](../docs/product/adr/ADR-0008-specialist-team-authoring-standard.md)
-for the decision and the manifest contracts.
+The decision record and manifest contracts live in the VimCrew repo:
+[ADR-0008](https://github.com/vimcrew/vimcrew/blob/master/docs/product/adr/ADR-0008-specialist-team-authoring-standard.md).
 
 ## Folder structure
 
 ```
-standard/
+.                # repository root (mounted at standard/ inside the VimCrew repo)
   specialist/   # JSON Schema + spec of the Specialist manifest
   crew/         # JSON Schema + spec of the Crew (team) manifest
   connector/    # JSON Schema of the Connector manifest (MCP plugin to external services)
@@ -49,7 +49,7 @@ Marketplace (M2.4) without a format change.
 v0 is **static only**:
 
 1. Static JSON Schemas for `Specialist`, `Crew`, `Connector`.
-2. A static validator (`../scripts/validate-standard.py`).
+2. A static validator (`scripts/validate-standard.py` in the VimCrew host repo).
 3. A **file catalog** contract (see [`catalog.md`](catalog.md)).
 
 Host import/register, `required_capabilities` coverage against a `RuntimeProfile`,
