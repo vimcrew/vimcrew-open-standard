@@ -53,7 +53,16 @@
             "vimcrew": { "type": "string" }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["type"],
+            "properties": { "type": { "const": "mcp" } }
+          },
+          "then": { "required": ["mcp"] }
+        }
+      ]
     }
   }
 }
