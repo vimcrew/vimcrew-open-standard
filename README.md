@@ -2,8 +2,9 @@
 
 > **⚠️ TEMPORARY MIRROR.** This directory is a bootstrap mirror of the future
 > public repository **`github.com/vimcrew/vimcrew-open-standard`** (which does
-> not exist yet). It will be **extracted** to that public repo on ladder step
-> D1a (US-D1a.4.2). Do not treat the path `standard/` as stable — code that consumes the
+> not exist yet). It will be **extracted** to that public repo in US-D1a.4.2,
+> scheduled **after step D1c** (once the standard is exercised by real consumers —
+> PO, dev-team Crew, a 1BClub manifest). Do not treat the path `standard/` as stable — code that consumes the
 > standard must target the public repo once it is published.
 
 The **VimCrew Open Standard** is a portable, public contract that lets
