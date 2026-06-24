@@ -43,3 +43,16 @@ python3 scripts/validate-standard.py
 - **Live MCP smoke** of a Connector.
 
 Later (Marketplace, M2.4/M3): package signing, eval-on-publish, public registry.
+
+## Role tokens — convention (v0, open)
+
+`role` в манифестах стандарта (Specialist `spec.role`, Crew `specialists[].role`,
+catalog `role`) — это **role-токен**. Канонический токен берётся из Specialist'а
+(напр. `product_owner`). Артефакт-идентификаторы (`id`, `path`, `ref`, имена файлов)
+используют **kebab-case** (`product-owner`, `product-owner@^0.1`).
+
+> **Open (D1c).** Сейчас в репозитории сосуществуют snake_case role-токены стандарта
+> (`product_owner`) и kebab-роли legacy v1-preset dev-team (`tech-lead`, `pm-bot`).
+> Смешение допустимо как bootstrap; стандарту нужно явное правило (snake_case vs
+> kebab) или alias-map для role↔artifact-id. Решается отдельной standard-задачей
+> (не блокер D1c).
